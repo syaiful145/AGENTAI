@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020b14">
+  <title>JARVIS AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>J.A.R.V.I.S</h1>
+          <p class="subtitle">Asisten Pribadi Berbasis Suara</p>
+        </div>
+      </div>
+      <div class="clock">
+        <div class="clock-time" id="clockTime">--:--:--</div>
+        <div class="clock-date" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+        <span class="dot"></span><span id="statusLabel">OFFLINE</span>
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <!-- Panel kiri: status sistem -->
+      <aside class="panel" aria-labelledby="sysTitle">
+        <h2 id="sysTitle">Status Sistem</h2>
+        <ul class="sys-list" id="sysList">
+          <li><span class="led" id="ledMic"></span><span class="sys-name">Mikrofon</span><span class="sys-val" id="valMic">Mati</span></li>
+          <li><span class="led" id="ledSpeech"></span><span class="sys-name">Pengenalan suara</span><span class="sys-val" id="valSpeech">Mati</span></li>
+          <li><span class="led" id="ledWake"></span><span class="sys-name">Wake word</span><span class="sys-val" id="valWake">Tahap 3</span></li>
+          <li><span class="led" id="ledVoice"></span><span class="sys-name">Suara Jarvis</span><span class="sys-val" id="valVoice">Tahap 4</span></li>
+          <li><span class="led" id="ledBrowser"></span><span class="sys-name">Kontrol browser</span><span class="sys-val" id="valBrowser">Tahap 5 &amp; 8</span></li>
+          <li><span class="led" id="ledDb"></span><span class="sys-name">Database</span><span class="sys-val" id="valDb">Tahap 7</span></li>
+        </ul>
+
+        <h2>Cek Kompatibilitas</h2>
+        <ul class="sys-list" id="compatList"></ul>
+        <p class="hint" id="compatHint"></p>
+      </aside>
+
+      <!-- Tengah: reaktor -->
+      <section class="center" aria-label="Reaktor JARVIS">
+        <div class="reactor" id="reactor" aria-hidden="true">
+          <div class="ring ticks"></div>
+          <div class="ring outer"></div>
+          <div class="ring mid"></div>
+          <div class="ring inner"></div>
+          <div class="core"><span class="core-text" id="coreText">OFF</span></div>
+        </div>
+
+        <canvas id="wave" class="wave" aria-label="Visualisasi gelombang suara"></canvas>
+
+        <p class="status-text" id="statusText">Sistem offline. Tekan tombol untuk mengaktifkan.</p>
+
+        <div class="transcript" aria-live="polite">
+          <div class="tr-label">Yang terdengar</div>
+          <ul id="heardList"></ul>
+          <div class="interim" id="interim"></div>
+        </div>
+
+        <button class="power-btn" id="powerBtn" type="button" aria-pressed="false">
+          <span class="power-icon" aria-hidden="true"></span>
+          <span id="powerLabel">AKTIFKAN</span>
+        </button>
+      </section>
+
+      <!-- Panel kanan: riwayat -->
+      <aside class="panel" aria-labelledby="histTitle">
+        <div class="panel-head">
+          <h2 id="histTitle">Riwayat Aktivitas</h2>
+          <button class="small-btn" id="clearHistory" type="button">Hapus</button>
+        </div>
+        <ul class="history" id="historyList" aria-live="polite"></ul>
+        <p class="hint">Riwayat saat ini hanya tersimpan sementara di layar ini dan hilang saat halaman dimuat ulang. Penyimpanan ke database baru dibuat di Tahap 7.</p>
+      </aside>
+
+    </main>
+
+    <footer class="footer">JARVIS AI &middot; Tahap 2 &middot; Mikrofon &amp; Pengenalan Suara</footer>
+  </div>
+
+  <script src="js/history.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/mic.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
